@@ -202,8 +202,6 @@ HEALTHCHECK_HTTPBIN_PA_PUBLIC_HOSTNAME=healthcheck-httpbin-pa.${PRIMARY_DNS_ZONE
 # Runbook: https://confluence.pingidentity.com/display/PingCloud/How+to+Enable+and+Configure+PingFederate+Provisioning
 PF_PROVISIONING_ENABLED=${PF_PROVISIONING_ENABLED}
 
-
-RADIUS_PROXY_ENABLED=${RADIUS_PROXY_ENABLED}
 # Note pingdirectory,pingdelegator & pingfederate external ingress is now controlled through the value 'ingress.enableExternalIngress' in the 'p1as-pingdirectory/<region>/values.yaml','p1as-pingdelegatedadmin/<region>/values.yaml' & 'p1as-pingfederate/<region>/values.yaml file'.
 EXTERNAL_INGRESS_ENABLED="${EXTERNAL_INGRESS_ENABLED}"
 
