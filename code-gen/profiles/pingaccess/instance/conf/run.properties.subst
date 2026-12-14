@@ -159,6 +159,18 @@ pa.default.cookie.attributes.partitioned.excludedUserAgentPatterns=
 # Request URI handling
 pa.uri.strict=false
 pa.uri.canonicalize=true
+#   This property indicates the matrix parameter sanitization method.
+#   Valid values are:
+#
+#      STRIP_ALL - All matrix parameters are removed from the request URI before processing
+#      STRIP_ALL_INCLUDING_ENCODED - All matrix parameters are removed from the request URI including the encoded matrix
+#                                    parameter delimiter %3b
+#      STRIP_TRAVERSAL_ONLY - Removes all matrix parameters in path traversal segments such
+#                             as "/..;a=b" and "/%2e;x=y"
+#      STRIP_TRAVERSAL_INCLUDING_ENCODED - Removes all matrix parameters in path traversal segments including the
+#                                          encoded matrix parameter delimiter %3b
+#      NONE - Performs no sanitization of matrix parameters
+pa.uri.matrixParameterSanitization=STRIP_ALL
 
 #-------------------------------------------------------------------------------
 # Agent Properties
@@ -237,9 +249,13 @@ pa.interceptors.relativepath.decode.regex=[\\p{Po}\\p{N}\\p{Z}\\p{L}\\p{M}\\p{Zs
 pa.mbean.site.connection.pool.enable=false
 
 # By default, include no information in heartbeat, for security purposes
+
+# PDO-2031: Fix missing PingAccess per-server metrics in Grafana.
 enable.detailed.heartbeat.response=true
 # When detailed heartbeat response is enabled, number of seconds back to collect response statistics.
 # Set to a value less than 1 to disable.
+
+# PDO-2031: Fix missing PingAccess per-server metrics in Grafana.
 pa.statistics.window.seconds=10
 
 #-------------------------------------------------------------------------------
@@ -317,6 +333,7 @@ pf.api.readTimeout=-1
 # Administrative Console Settings
 #-------------------------------------------------------------------------------
 
+# PDO-1145: Restore default PingAccess backup retention (0 files)
 pa.backup.filesToKeep=0
 pa.admin.user.password.regex=((?=.*\\d)(?=.*[a-z])(?=.*[A-Z]).{8,64})
 pa.admin.user.password.error.message=Password must be 8 to 64 characters in length, and contain at least one upper-case letter, one lower-case letter and one digit.
@@ -454,45 +471,7 @@ jdk.sha1.restriction.enabled=false
 pa.localization.resource.bundle.cache.enable=true
 pa.localization.missing.message.placeholder={}
 
-#-------------------------------------------------------------------------------
-# Runtime State Clustering
-#-------------------------------------------------------------------------------
-
-#
-# PingAccess supports the ability to share state information between engine nodes in a cluster for specific use
-# cases. These use cases are:
-#
-# - Providing fault-tolerance for mediated tokens if an engine node is taken offline.
-# - Reducing the number of token mediation STS transactions with PingFederate when the front-end load balancer does
-#   not provide a sticky session.
-# - Ensuring rate limits are enforced properly if the front-end load balancer does not provide a sticky session.
-#
-# If these use cases do not apply to your environment, you do NOT need to configure runtime state clustering.
-#
-
-# Allowed values for the following are: tcp/udp/none (default is none).
-pa.cluster.interprocess.communication=none
-pa.cluster.auth.pwd=
-pa.cluster.encrypt=false
-pa.cluster.bind.address=127.0.0.1
-pa.cluster.bind.port=7610
-pa.cluster.failure.detection.bind.port=7710
-pa.cluster.mcast.group.address=239.16.96.69
-pa.cluster.mcast.group.port=7611
-
-# When TCP is used, this property specifies a list of initial hosts to be
-# contacted for a group discovery.
-#
-# e.g. 10.0.1.4[7610],server2.mydomain.com[7610]
-#
-pa.cluster.tcp.discovery.initial.hosts=
-
-# Server State Management
-pa.cluster.serverstate.timeToIdleSeconds=86400
-pa.cluster.serverstate.staleEntryEvictionIntervalSeconds=60
-# This property is only used if pa.cluster.interprocess.communication is not none
-pa.cluster.serverstate.replicationIntervalMilliseconds=1000
-
 #   Log4j 2 Settings
 #   ---------------------------
+# PDO-3219: Retain legacy Log4j safety setting as precautionary default.
 log4j2.formatMsgNoLookups=true
