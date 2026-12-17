@@ -332,6 +332,10 @@ jobs:
     steps:
       - name: Repository Setup
         uses: ping-internal/p1as-eng-tools/.github/actions/repo-setup@master
+        with:
+          setup-github-app-configuration: true
+          github-app-client-id: ${{ vars.GH_CLIENT_ID }}
+          github-app-private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
       - name: Download cluster-env artifact
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
@@ -363,6 +367,10 @@ jobs:
     steps:
       - name: Repository Setup
         uses: ping-internal/p1as-eng-tools/.github/actions/repo-setup@master
+        with:
+          setup-github-app-configuration: true
+          github-app-client-id: ${{ vars.GH_CLIENT_ID }}
+          github-app-private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
       - name: Download cluster-env artifact
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
@@ -422,6 +430,10 @@ jobs:
     steps:
       - name: Repository Setup
         uses: ping-internal/p1as-eng-tools/.github/actions/repo-setup@master
+        with:
+          setup-github-app-configuration: true
+          github-app-client-id: ${{ vars.GH_CLIENT_ID }}
+          github-app-private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
       - name: Download cluster-env artifact
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
@@ -480,6 +492,10 @@ jobs:
 #    steps:
 #      - name: Repository Setup
 #        uses: ping-internal/p1as-eng-tools/.github/actions/repo-setup@master
+#        with:
+#          setup-github-app-configuration: true
+#          github-app-client-id: ${{ vars.GH_CLIENT_ID }}
+#          github-app-private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 #
 #      - name: Download cluster-env artifact
 #        uses: actions/download-artifact@v4
@@ -528,6 +544,10 @@ jobs:
 #    steps:
 #      - name: Repository Setup
 #        uses: ping-internal/p1as-eng-tools/.github/actions/repo-setup@master
+#        with:
+#          setup-github-app-configuration: true
+#          github-app-client-id: ${{ vars.GH_CLIENT_ID }}
+#          github-app-private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 #
 #      - name: Download cluster-env artifact
 #        uses: actions/download-artifact@v4
@@ -574,6 +594,10 @@ jobs:
     steps:
       - name: Repository Setup
         uses: ping-internal/p1as-eng-tools/.github/actions/repo-setup@master
+        with:
+          setup-github-app-configuration: true
+          github-app-client-id: ${{ vars.GH_CLIENT_ID }}
+          github-app-private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
       - name: Download cluster-env artifact
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
@@ -612,6 +636,10 @@ jobs:
     steps:
       - name: Repository Setup
         uses: ping-internal/p1as-eng-tools/.github/actions/repo-setup@master
+        with:
+          setup-github-app-configuration: true
+          github-app-client-id: ${{ vars.GH_CLIENT_ID }}
+          github-app-private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
       - name: Download cluster-env artifact
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
@@ -640,6 +668,10 @@ jobs:
     steps:
       - name: Repository Setup
         uses: ping-internal/p1as-eng-tools/.github/actions/repo-setup@master
+        with:
+          setup-github-app-configuration: true
+          github-app-client-id: ${{ vars.GH_CLIENT_ID }}
+          github-app-private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
 
       - name: Download cluster-env artifact
         uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
