@@ -1,0 +1,9 @@
+# # NOTES:
+# # - This custom patch is not applied to the cluster by default.
+# #
+# # - Adding this patch will expose the services listed below
+# #   to the public.
+# #
+# # - Make sure WAF is enabled for all the public endpoints before
+# #   applying this patch.
+# #
